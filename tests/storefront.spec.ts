@@ -23,6 +23,7 @@ test("customer can sign in, add to cart, and place an order", async ({ page }) =
       return;
     }
     if (url.pathname.endsWith("/graphql")) {
+      expect(request.headers().authorization).toBe(`Bearer ${token}`);
       const body = request.postDataJSON() as { query?: string; variables?: { lines?: Array<{ productId: string; quantity: number }>; idempotencyKey?: string; orderId?: string } };
       const query = body.query ?? "";
       if (query.includes("query Products")) {
